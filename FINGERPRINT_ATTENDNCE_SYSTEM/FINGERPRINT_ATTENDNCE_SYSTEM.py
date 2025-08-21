@@ -372,7 +372,7 @@ class AttendanceApp:
 
     def _build_sidebar(self):
         top_pad = 20
-        tk.Label(self.sidebar, text="Obsidian Tech", bg="#0f1724", fg="#fff", font=("Segoe UI", 16, "bold")).pack(pady=(top_pad, 4))
+        tk.Label(self.sidebar, text="Kingdom Techs", bg="#0f1724", fg="#fff", font=("Segoe UI", 16, "bold")).pack(pady=(top_pad, 4))
         tk.Label(self.sidebar, text="Student Attendance", bg="#0f1724", fg="#94a3b8", font=("Segoe UI", 9)).pack(pady=(0, 18))
 
         ttk.Button(self.sidebar, text="Home", command=self.show_home, style="Accent.TButton").pack(fill=tk.X, padx=12, pady=6)
@@ -645,7 +645,7 @@ class RegisterPage:
             return
         self._enroll_waiting = True
         try:
-            self.app.serial.send_command("ENROLL")
+            self.app.serial.send_command("REGISTER")
             messagebox.showinfo("Enrollment", "Sent ENROLL to device. Follow device prompts. Waiting for response...")
         except Exception as e:
             self._enroll_waiting = False
