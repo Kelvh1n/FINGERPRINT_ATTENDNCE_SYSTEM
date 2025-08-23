@@ -659,6 +659,7 @@ class HomePage:
         hdr.pack(fill=tk.X, padx=20, pady=(0, 6))
         ttk.Label(hdr, text="Daily Attendance Summary", style="Sub.TLabel").pack(side=tk.LEFT)
         ttk.Button(hdr, text="Refresh", command=self.refresh_daily).pack(side=tk.RIGHT)
+        ttk.Button(hdr, text="Open Student File", command=self.open_student_file).pack(side=tk.RIGHT)
 
         # Daily summary table
         cols = ("date", "present", "absent", "pct")
@@ -691,7 +692,22 @@ class HomePage:
         # if no dates yet, nothing to show
         for dstr, present, absent, pct in summary:
             self.tree.insert("", "end", values=(dstr, present, absent, f"{pct}%"))
+    def open_student_file(self):
+        """Open student.xlsx using the default application."""
+        if not os.path.exists(EXCEL_FILE):
+            messagebox.showerror("File not found", f"Cannot find {EXCEL_FILE}")
+            return
 
+        try:
+            # Works on Windows, macOS, Linux
+            if os.name == 'nt':  # Windows
+                os.startfile(EXCEL_FILE)
+            elif os.name == 'posix':  # macOS/Linux
+                subprocess.call(('open' if sys.platform == 'darwin' else 'xdg-open', EXCEL_FILE))
+            else:
+                messagebox.showinfo("Info", f"Open {EXCEL_FILE} manually.")
+        except Exception as e:
+            messagebox.showerror("Error", f"Could not open file: {e}")
 
 class RegisterPage:
     def __init__(self, parent, app: AttendanceApp):
