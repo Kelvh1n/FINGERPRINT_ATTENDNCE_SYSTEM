@@ -400,7 +400,7 @@ class AttendanceApp:
 
     def _build_sidebar(self):
         tk.Label(self.sidebar, text="Attendance System", bg="#0f1724", fg="#ffffff", font=("Segoe UI", 16, "bold")).pack(pady=(18, 4))
-        tk.Label(self.sidebar, text="with Fingerprint IO", bg="#0f1724", fg="#94a3b8", font=("Segoe UI", 9)).pack(pady=(0, 14))
+        tk.Label(self.sidebar, text="by Kingdom Techs", bg="#0f1724", fg="#94a3b8", font=("Segoe UI", 11,"bold")).pack(pady=(0, 14))
 
         ttk.Button(self.sidebar, text="Home", style="Accent.TButton", command=self.show_home).pack(fill=tk.X, padx=12, pady=6)
         ttk.Button(self.sidebar, text="Register Student", command=self.show_register).pack(fill=tk.X, padx=12, pady=6)
